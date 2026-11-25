@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>NEON DODGE OVERDRIVE - オンラインランキング対応アクション</title>
+  <title>NEON DODGE OVERDRIVE - HARDCORE</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
   <style>
     :root {
@@ -60,7 +60,7 @@
       display: block;
     }
 
-    /* HUD (Safe Area対応) */
+    /* HUD */
     #hud {
       position: fixed;
       top: calc(12px + var(--safe-top));
@@ -176,7 +176,7 @@
 
     #toast.show { transform: translate(-50%, 0); }
 
-    /* オーバーレイメニュー (レスポンシブ) */
+    /* オーバーレイメニュー */
     #overlay {
       position: relative;
       z-index: 10;
@@ -192,7 +192,7 @@
       text-align: center;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 0 45px rgba(0, 242, 254, 0.25);
+      box-shadow: 0 0 45px rgba(255, 0, 127, 0.25);
     }
 
     .top-bar {
@@ -204,7 +204,7 @@
     }
 
     h1 {
-      font-size: clamp(17px, 4.8vw, 23px);
+      font-size: clamp(16px, 4.5vw, 22px);
       background: linear-gradient(90deg, var(--primary), var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -230,9 +230,10 @@
 
     .subtitle {
       font-size: clamp(11px, 3vw, 12px);
-      color: #aaa;
+      color: #ff80bf;
       margin-bottom: 12px;
       text-align: left;
+      font-weight: bold;
     }
 
     .auth-section {
@@ -318,9 +319,9 @@
       width: 100%;
       padding: 13px;
       font-size: clamp(16px, 4.5vw, 18px);
-      color: #000;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      box-shadow: 0 0 22px rgba(0, 242, 254, 0.5);
+      color: #fff;
+      background: linear-gradient(90deg, var(--accent), #ff5500);
+      box-shadow: 0 0 22px rgba(255, 0, 127, 0.5);
       margin-bottom: 12px;
     }
 
@@ -487,13 +488,13 @@
   <!-- メニューオーバーレイ -->
   <div id="overlay">
     <div class="top-bar">
-      <h1>NEON DODGE OVERDRIVE</h1>
+      <h1>NEON DODGE HARDCORE</h1>
       <div class="audio-controls">
         <button id="bgmToggleBtn" class="sound-btn">🎵 BGM</button>
         <button id="soundToggleBtn" class="sound-btn">🔊 SE</button>
       </div>
     </div>
-    <p class="subtitle">指ドラッグ / マウス操作で回避！カスり(GRAZE)でゲージ急上昇！</p>
+    <p class="subtitle">🔥 高難度モード！10,000点ごとに超強力BOSSが襲来！</p>
 
     <div id="resultBanner" class="hidden">
       <div style="font-size: 11px; color: #ff80bf;">GAME OVER</div>
@@ -540,7 +541,7 @@
       <div class="guide-grid">
         <div class="guide-card"><strong style="color:#00f2fe;">📱 スマホ操作</strong><br>画面をタッチ＆スライド！自機は指の少し上に表示されるので見やすいです。</div>
         <div class="guide-card"><strong style="color:#ffd700;">⚡ GRAZE（カスり）</strong><br>敵のすぐ横をすり抜けるとボーナス＋フィーバー急速チャージ！</div>
-        <div class="guide-card"><strong style="color:#ff0055;">👾 BOSS戦</strong><br>3000点毎に出現。周りのスター3個獲得で大爆発撃破！</div>
+        <div class="guide-card"><strong style="color:#ff0055;">👾 BOSS戦 (10,000点毎)</strong><br>5WAY弾幕を放つ強敵！周りのスター3個獲得で+5000点撃破！</div>
         <div class="guide-card"><strong style="color:#ff7b00;">🛡️ ⏳ 💥 アイテム</strong><br>シールド(1回防御)・スロー(敵減速)・ボム(敵全消去)</div>
       </div>
     </div>
@@ -602,7 +603,7 @@
       const leadNotes = [440, 523.25, 659.25, 587.33, 440, 659.25, 783.99, 659.25];
       bgmInterval = setInterval(() => {
         if (!isPlaying || !bgmEnabled) return;
-        const mult = isFever ? 1.25 : 1.0;
+        const mult = isFever ? 1.28 : 1.05;
         const bFreq = bassNotes[bgmStep % bassNotes.length] * mult;
         const lFreq = leadNotes[bgmStep % leadNotes.length] * mult;
 
@@ -611,9 +612,9 @@
         osc1.type = "triangle";
         osc1.frequency.setValueAtTime(bFreq, audioCtx.currentTime);
         g1.gain.setValueAtTime(0.055, audioCtx.currentTime);
-        g1.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+        g1.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
         osc1.connect(g1); g1.connect(audioCtx.destination);
-        osc1.start(); osc1.stop(audioCtx.currentTime + 0.16);
+        osc1.start(); osc1.stop(audioCtx.currentTime + 0.15);
 
         if (bgmStep % 2 === 0 || isFever) {
           const osc2 = audioCtx.createOscillator();
@@ -621,12 +622,12 @@
           osc2.type = "sine";
           osc2.frequency.setValueAtTime(lFreq, audioCtx.currentTime);
           g2.gain.setValueAtTime(0.032, audioCtx.currentTime);
-          g2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+          g2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.13);
           osc2.connect(g2); g2.connect(audioCtx.destination);
-          osc2.start(); osc2.stop(audioCtx.currentTime + 0.14);
+          osc2.start(); osc2.stop(audioCtx.currentTime + 0.13);
         }
         bgmStep++;
-      }, 175);
+      }, 160);
     }
 
     function stopBgm() {
@@ -664,7 +665,7 @@
       { id: "first_play", icon: "🚀", title: "初陣", desc: "初めてゲームをプレイする" },
       { id: "graze_20", icon: "⚡", title: "スリルジャンキー", desc: "1プレイで20回GRAZE(カスり回避)を達成" },
       { id: "score_3000", icon: "⭐", title: "ライジングスター", desc: "スコア 3,000 pts を達成" },
-      { id: "boss_kill", icon: "👾", title: "ジャイアントキラー", desc: "ボス「ネオン・ガーディアン」を撃破" },
+      { id: "boss_kill", icon: "👾", title: "ジャイアントキラー", desc: "10,000点出現のボスを撃破" },
       { id: "combo_10", icon: "🔥", title: "コンボマスター", desc: "10コンボ以上を達成" },
       { id: "fever_once", icon: "🌈", title: "フィーバータイム", desc: "フィーバーモードに突入する" },
       { id: "item_5", icon: "🎒", title: "アイテムハンター", desc: "累計5個の特殊アイテムを取得" },
@@ -874,7 +875,7 @@
 
     renderSkinsAndAchievements();
 
-    // --- ゲームエンジン (レスポンシブ & タッチ最適化) ---
+    // --- ゲームエンジン (高難度 & 10,000点毎ボス仕様) ---
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
 
@@ -882,7 +883,6 @@
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      // スマホ縦画面では要素サイズと速度を画面幅に合わせて最適化
       gameScale = width < 520 ? Math.max(0.78, width / 480) : 1.0;
     }
     window.addEventListener("resize", resize);
@@ -901,7 +901,7 @@
     let grazeCountInRun = 0;
     let shakeTime = 0;
     let hitstopFrames = 0;
-    let nextBossScore = 3000;
+    let nextBossScore = 10000;
 
     const player = { x: width / 2, y: height / 2, r: 12, targetX: width / 2, targetY: height / 2, trail: [] };
     let enemies = [];
@@ -911,7 +911,6 @@
     let floatingTexts = [];
     let boss = null;
 
-    // PCはカーソル位置、スマホは指で隠れないよう45px上にオフセット
     function updateTarget(x, y, isTouch = false) {
       const offsetY = isTouch ? -45 : 0;
       const pad = 20;
@@ -943,23 +942,25 @@
       else if (edge === 2) { x = Math.random() * width; y = height + 20; }
       else { x = -20; y = Math.random() * height; }
 
+      // 高難度: 序盤から特殊敵が積極出現
       const rand = Math.random();
       let type = "normal";
-      if (score > 800 && rand < 0.22) type = "homing";
-      else if (score > 1500 && rand < 0.38) type = "sniper";
-      else if (score > 2200 && rand < 0.50) type = "bomber";
+      if (score > 300 && rand < 0.28) type = "homing";
+      else if (score > 700 && rand < 0.48) type = "sniper";
+      else if (score > 1200 && rand < 0.64) type = "bomber";
 
-      const angle = Math.atan2(player.y - y, player.x - x) + (Math.random() - 0.5) * 0.45;
-      const baseSpeed = (2.6 + Math.min(score / 2800, 5.0)) * (width < 520 ? 0.88 : 1.0);
+      const angle = Math.atan2(player.y - y, player.x - x) + (Math.random() - 0.5) * 0.35;
+      // 基本スピードと加速度を大幅強化
+      const baseSpeed = (3.4 + Math.min(score / 2200, 6.2)) * (width < 520 ? 0.92 : 1.0);
 
       if (type === "sniper") {
         const sx = Math.max(30, Math.min(width - 30, x));
         const sy = Math.max(85, Math.min(height - 30, y));
-        enemies.push({ x: sx, y: sy, vx: 0, vy: 0, r: 11 * gameScale, type: "sniper", aimTimer: 58, aimAngle: Math.atan2(player.y - sy, player.x - sx), grazed: false });
+        enemies.push({ x: sx, y: sy, vx: 0, vy: 0, r: 11 * gameScale, type: "sniper", aimTimer: 44, aimAngle: Math.atan2(player.y - sy, player.x - sx), grazed: false });
       } else if (type === "bomber") {
-        enemies.push({ x, y, vx: Math.cos(angle) * (baseSpeed * 0.75), vy: Math.sin(angle) * (baseSpeed * 0.75), r: 15 * gameScale, type: "bomber", fuse: 110 + Math.random() * 50, grazed: false });
+        enemies.push({ x, y, vx: Math.cos(angle) * (baseSpeed * 0.85), vy: Math.sin(angle) * (baseSpeed * 0.85), r: 15 * gameScale, type: "bomber", fuse: 85 + Math.random() * 40, grazed: false });
       } else if (type === "homing") {
-        enemies.push({ x, y, vx: Math.cos(angle) * (baseSpeed * 0.85), vy: Math.sin(angle) * (baseSpeed * 0.85), r: 10.5 * gameScale, type: "homing", life: 320, grazed: false });
+        enemies.push({ x, y, vx: Math.cos(angle) * (baseSpeed * 0.95), vy: Math.sin(angle) * (baseSpeed * 0.95), r: 10.5 * gameScale, type: "homing", life: 360, grazed: false });
       } else {
         enemies.push({ x, y, vx: Math.cos(angle) * baseSpeed, vy: Math.sin(angle) * baseSpeed, r: (9.5 + Math.random() * 5.5) * gameScale, type: "normal", grazed: false });
       }
@@ -970,13 +971,13 @@
         x: width / 2,
         y: -60,
         targetY: 115,
-        r: 34 * gameScale,
+        r: 36 * gameScale,
         coresLeft: 3,
         shootTimer: 0,
         angle: 0
       };
       document.getElementById("bossBanner").style.display = "block";
-      triggerShake(18);
+      triggerShake(22);
       stars = [];
       for (let i = 0; i < 3; i++) spawnStar(true);
     }
@@ -1005,7 +1006,7 @@
         y: topSafe + Math.random() * Math.max(120, height - topSafe - bottomSafe),
         type,
         r: 14 * gameScale,
-        life: 480
+        life: 420
       });
     }
 
@@ -1052,7 +1053,7 @@
       slowTimer = 0;
       frameCount = 0;
       grazeCountInRun = 0;
-      nextBossScore = 3000;
+      nextBossScore = 10000;
       boss = null;
       enemies = [];
       stars = [];
@@ -1113,10 +1114,10 @@
       ctx.fillRect(0, 0, width, height);
 
       // 背景グリッド
-      ctx.strokeStyle = isFever ? "rgba(255, 0, 127, 0.08)" : "rgba(0, 242, 254, 0.04)";
+      ctx.strokeStyle = isFever ? "rgba(255, 0, 127, 0.10)" : "rgba(0, 242, 254, 0.05)";
       ctx.lineWidth = 1;
       const gridSize = 55;
-      const offset = (frameCount * (isFever ? 2.5 : 0.8)) % gridSize;
+      const offset = (frameCount * (isFever ? 3.0 : 1.1)) % gridSize;
       for (let gx = 0; gx < width; gx += gridSize) {
         ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, height); ctx.stroke();
       }
@@ -1156,9 +1157,10 @@
       if (score >= 3000) unlockAchievement("score_3000");
       if (score >= 10000) unlockAchievement("score_10000");
 
+      // 10,000スコアごとにボス出現
       if (!boss && score >= nextBossScore) {
         spawnBoss();
-        nextBossScore += 4500;
+        nextBossScore += 10000;
       }
 
       player.x += (player.targetX - player.x) * 0.22;
@@ -1173,35 +1175,37 @@
 
       if (isFever) {
         feverTimer--;
-        feverGauge = Math.max(0, Math.ceil((feverTimer / 300) * 100));
+        feverGauge = Math.max(0, Math.ceil((feverTimer / 270) * 100));
         if (feverTimer <= 0) isFever = false;
       }
 
       if (slowTimer > 0) slowTimer--;
 
-      const spawnRate = boss ? 38 : Math.max(14, 42 - Math.floor(score / 450));
+      // 高難度スポーン間隔（最短8フレームに1体出現）
+      const spawnRate = boss ? 26 : Math.max(8, 28 - Math.floor(score / 400));
       if (frameCount % spawnRate === 0) spawnEnemy();
       if (!boss && stars.length < 3) spawnStar(false);
-      if (frameCount % 450 === 0 && powerups.length < 2) spawnPowerup();
+      if (frameCount % 600 === 0 && powerups.length < 2) spawnPowerup();
 
-      // --- ボス処理 ---
+      // --- ボス処理 (10,000点毎の強敵) ---
       if (boss) {
         boss.y += (boss.targetY - boss.y) * 0.05;
-        boss.x = width / 2 + Math.sin(frameCount * 0.025) * (width * 0.3);
-        boss.angle += 0.04;
+        boss.x = width / 2 + Math.sin(frameCount * 0.035) * (width * 0.34);
+        boss.angle += 0.055;
         boss.shootTimer++;
 
-        if (boss.shootTimer % 52 === 0) {
-          for (let k = -1; k <= 1; k++) {
-            const a = Math.atan2(player.y - boss.y, player.x - boss.x) + k * 0.28;
-            enemies.push({ x: boss.x, y: boss.y, vx: Math.cos(a) * 3.5, vy: Math.sin(a) * 3.5, r: 8.5 * gameScale, type: "normal", grazed: false });
+        // 5WAY弾幕を高速発射
+        if (boss.shootTimer % 38 === 0) {
+          for (let k = -2; k <= 2; k++) {
+            const a = Math.atan2(player.y - boss.y, player.x - boss.x) + k * 0.24;
+            enemies.push({ x: boss.x, y: boss.y, vx: Math.cos(a) * 4.5, vy: Math.sin(a) * 4.5, r: 8.5 * gameScale, type: "normal", grazed: false });
           }
         }
 
         ctx.save();
         ctx.translate(boss.x, boss.y);
         ctx.rotate(boss.angle);
-        ctx.shadowBlur = 22;
+        ctx.shadowBlur = 24;
         ctx.shadowColor = "#ff0055";
         ctx.strokeStyle = "#ff0055";
         ctx.lineWidth = 4;
@@ -1212,7 +1216,7 @@
         ctx.restore();
 
         if (!isFever && Math.hypot(player.x - boss.x, player.y - boss.y) < player.r + boss.r) {
-          if (hasShield) { hasShield = false; sfx.shieldBreak(); triggerShake(12); player.targetY += 70; }
+          if (hasShield) { hasShield = false; sfx.shieldBreak(); triggerShake(12); player.targetY += 75; }
           else { ctx.restore(); gameOver(); return; }
         }
       }
@@ -1243,11 +1247,11 @@
             hasShield = true; sfx.item(); addFloatingText(pw.x, pw.y - 15, "SHIELD UP!", "#00f2fe");
             createParticles(pw.x, pw.y, "#00f2fe", 20);
           } else if (pw.type === "slow") {
-            slowTimer = 300; sfx.item(); addFloatingText(pw.x, pw.y - 15, "SLOW MOTION!", "#e0aaff");
+            slowTimer = 260; sfx.item(); addFloatingText(pw.x, pw.y - 15, "SLOW MOTION!", "#e0aaff");
             createParticles(pw.x, pw.y, "#b537f2", 20);
           } else if (pw.type === "bomb") {
             sfx.bomb(); triggerShake(16); hitstopFrames = 3;
-            const bonus = enemies.length * 120;
+            const bonus = enemies.length * 150;
             score += bonus;
             addFloatingText(pw.x, pw.y - 15, `MEGA BOMB! +${bonus}`, "#ff7b00");
             enemies.forEach((e) => createParticles(e.x, e.y, "#ff7b00", 10));
@@ -1274,7 +1278,7 @@
 
         if (Math.hypot(player.x - s.x, player.y - s.y) < player.r + s.r + 8) {
           stars.splice(i, 1);
-          combo++; comboTimer = 185;
+          combo++; comboTimer = 160;
           if (combo >= 10) unlockAchievement("combo_10");
 
           const bonus = 100 * combo;
@@ -1289,15 +1293,15 @@
 
           if (s.isBossCore && boss) {
             boss.coresLeft--;
-            triggerShake(10);
+            triggerShake(12);
             if (boss.coresLeft <= 0) {
               sfx.bossDown();
-              triggerShake(25);
-              hitstopFrames = 5;
-              score += 2000;
-              addFloatingText(boss.x, boss.y, "BOSS DESTROYED! +2000", "#ffd700");
-              createParticles(boss.x, boss.y, "#ffd700", 50);
-              createParticles(boss.x, boss.y, "#ff0055", 40);
+              triggerShake(28);
+              hitstopFrames = 6;
+              score += 5000;
+              addFloatingText(boss.x, boss.y, "BOSS DESTROYED! +5000", "#ffd700");
+              createParticles(boss.x, boss.y, "#ffd700", 55);
+              createParticles(boss.x, boss.y, "#ff0055", 45);
               enemies = [];
               boss = null;
               document.getElementById("bossBanner").style.display = "none";
@@ -1306,9 +1310,9 @@
           }
 
           if (!isFever) {
-            feverGauge = Math.min(100, feverGauge + 20);
+            feverGauge = Math.min(100, feverGauge + 18);
             if (feverGauge >= 100) {
-              isFever = true; feverTimer = 300; sfx.fever(); triggerShake(12);
+              isFever = true; feverTimer = 270; sfx.fever(); triggerShake(12);
               unlockAchievement("fever_once");
               addFloatingText(player.x, player.y - 25, "FEVER OVERDRIVE!!", "#ff007f");
               createParticles(player.x, player.y, "#ff007f", 35);
@@ -1318,7 +1322,7 @@
       }
 
       // --- 敵の更新・描画・GRAZE判定 ---
-      const speedMult = slowTimer > 0 ? 0.38 : 1.0;
+      const speedMult = slowTimer > 0 ? 0.42 : 1.0;
       for (let i = enemies.length - 1; i >= 0; i--) {
         const e = enemies[i];
 
@@ -1329,7 +1333,8 @@
           let diff = desiredAngle - curAngle;
           while (diff > Math.PI) diff -= Math.PI * 2;
           while (diff < -Math.PI) diff += Math.PI * 2;
-          const nextAngle = curAngle + Math.sign(diff) * Math.min(Math.abs(diff), 0.045);
+          // 追尾旋回性能を強化
+          const nextAngle = curAngle + Math.sign(diff) * Math.min(Math.abs(diff), 0.058);
           e.vx = Math.cos(nextAngle) * speed;
           e.vy = Math.sin(nextAngle) * speed;
           e.life--;
@@ -1338,13 +1343,13 @@
           if (e.aimTimer > 0) {
             e.aimTimer--;
             e.aimAngle = Math.atan2(player.y - e.y, player.x - e.x);
-            ctx.strokeStyle = "rgba(249, 255, 0, 0.35)";
+            ctx.strokeStyle = "rgba(249, 255, 0, 0.42)";
             ctx.lineWidth = 1.5;
             ctx.setLineDash([5, 5]);
             ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + Math.cos(e.aimAngle) * 900, e.y + Math.sin(e.aimAngle) * 900); ctx.stroke();
             ctx.setLineDash([]);
             if (e.aimTimer === 0) {
-              const dashSpeed = width < 520 ? 9.2 : 10.5;
+              const dashSpeed = width < 520 ? 11.2 : 13.0;
               e.vx = Math.cos(e.aimAngle) * dashSpeed;
               e.vy = Math.sin(e.aimAngle) * dashSpeed;
             }
@@ -1352,10 +1357,11 @@
         } else if (e.type === "bomber") {
           e.fuse--;
           if (e.fuse <= 0) {
-            createParticles(e.x, e.y, "#ff7b00", 15);
-            for (let b = 0; b < 6; b++) {
-              const ba = (b * Math.PI) / 3;
-              enemies.push({ x: e.x, y: e.y, vx: Math.cos(ba) * 3.3, vy: Math.sin(ba) * 3.3, r: 6.5 * gameScale, type: "normal", grazed: false });
+            createParticles(e.x, e.y, "#ff7b00", 18);
+            // 8方向に分裂弾
+            for (let b = 0; b < 8; b++) {
+              const ba = (b * Math.PI) / 4;
+              enemies.push({ x: e.x, y: e.y, vx: Math.cos(ba) * 4.2, vy: Math.sin(ba) * 4.2, r: 6.5 * gameScale, type: "normal", grazed: false });
             }
             enemies.splice(i, 1);
             continue;
@@ -1384,20 +1390,20 @@
           e.grazed = true;
           grazeCountInRun++;
           if (grazeCountInRun >= 20) unlockAchievement("graze_20");
-          score += 50;
-          feverGauge = Math.min(100, feverGauge + 5);
+          score += 60;
+          feverGauge = Math.min(100, feverGauge + 6);
           sfx.graze();
-          addFloatingText(player.x, player.y - 18, "⚡GRAZE +50", "#00f2fe");
+          addFloatingText(player.x, player.y - 18, "⚡GRAZE +60", "#00f2fe");
           createParticles((player.x + e.x) / 2, (player.y + e.y) / 2, "#00f2fe", 5);
         }
 
         // 衝突判定
-        if (dist < player.r + e.r - 3) {
+        if (dist < player.r + e.r - 2) {
           if (isFever) {
             enemies.splice(i, 1);
-            score += 250;
+            score += 300;
             triggerShake(5);
-            addFloatingText(e.x, e.y, "+250", "#ff007f");
+            addFloatingText(e.x, e.y, "+300", "#ff007f");
             createParticles(e.x, e.y, ec, 18);
           } else if (hasShield) {
             hasShield = false;
