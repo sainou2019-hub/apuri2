@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>MEGALO DODGE - 骨とブラスターの弾幕バトル</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💀</text></svg>">
+  <title>MEGALO DODGE: GENOCIDE EDITION</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect x=%224%22 y=%222%22 width=%228%22 height=%226%22 fill=%22white%22/><rect x=%225%22 y=%224%22 width=%222%22 height=%222%22 fill=%22%2300e5ff%22/><rect x=%229%22 y=%224%22 width=%222%22 height=%222%22 fill=%22black%22/><rect x=%225%22 y=%228%22 width=%226%22 height=%223%22 fill=%22white%22/></svg>">
   <style>
     :root {
       --bg: #000000;
@@ -14,6 +14,7 @@
       --red: #ff0022;
       --purple: #d500f9;
       --orange: #ff9100;
+      --green: #00e676;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -24,12 +25,13 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
+      image-rendering: pixelated;
     }
 
     html, body {
       background-color: var(--bg);
       color: var(--white);
-      font-family: 'Courier New', Consolas, monospace, sans-serif;
+      font-family: 'Courier New', Consolas, 'MS Gothic', monospace, sans-serif;
       width: 100%;
       height: 100dvh;
       overflow: hidden;
@@ -40,24 +42,24 @@
       justify-content: center;
     }
 
-    /* 上部ヘッダー（ログイン・音量） */
+    /* 上部バー */
     #topBar {
       position: fixed;
-      top: 10px;
-      left: 12px;
-      right: 12px;
+      top: 8px;
+      left: 10px;
+      right: 10px;
       z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .btn-retro {
       background: #000;
       color: #fff;
       border: 2px solid #fff;
-      padding: 5px 10px;
+      padding: 4px 8px;
       font-family: inherit;
       font-weight: bold;
       cursor: pointer;
@@ -67,12 +69,12 @@
       color: var(--yellow);
     }
 
-    /* メインゲームコンテナ */
+    /* メインコンテナ */
     #gameContainer {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       height: 100dvh;
-      padding: 46px 12px calc(12px + var(--safe-bottom));
+      padding: 40px 10px calc(10px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -81,56 +83,66 @@
 
     /* ボスエリア */
     #bossArea {
-      text-align: center;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
     }
 
-    #bossSprite {
-      font-size: clamp(44px, 11vw, 64px);
-      line-height: 1;
-      display: inline-block;
-      transition: transform 0.1s;
-      filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
-    }
-
-    .boss-dodge {
-      animation: dodgeAnim 0.45s ease;
-    }
-    @keyframes dodgeAnim {
-      0% { transform: translateX(0); }
-      40% { transform: translateX(-45px) rotate(-8deg); }
-      100% { transform: translateX(0); }
-    }
-
-    #bossHpWrap {
-      width: 75%;
-      max-width: 300px;
-      height: 12px;
-      border: 2px solid #fff;
-      margin: 6px auto 4px;
-      background: #222;
-    }
-
-    #bossHpBar {
-      width: 100%;
-      height: 100%;
-      background: #00e676;
-      transition: width 0.25s;
-    }
-
-    #dialogueBox {
-      min-height: 36px;
-      font-size: clamp(12px, 3.3vw, 14px);
-      color: #fff;
-      margin-top: 2px;
+    .boss-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 0 8px;
+      gap: 10px;
+      width: 100%;
     }
 
-    /* バトルボックス（弾幕フィールド） */
+    #bossCanvas {
+      width: 84px;
+      height: 96px;
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .boss-dodge {
+      transform: translateX(-55px);
+    }
+
+    /* 吹き出し（原作風白フキダシ） */
+    #speechBubble {
+      background: #fff;
+      color: #000;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: clamp(11px, 3vw, 13px);
+      font-weight: bold;
+      max-width: 240px;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      line-height: 1.35;
+      box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+    #speechBubble::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 7px 10px 7px 0;
+      border-style: solid;
+      border-color: transparent #fff transparent transparent;
+    }
+
+    /* バトルボックス（弾幕＆コマンド共用フィールド） */
+    #battleBoxWrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
     #battleCanvas {
       background: #000;
       border: 4px solid #fff;
@@ -138,16 +150,16 @@
       touch-action: none;
     }
 
-    /* ステータスバー（HP / KARMA / SCORE） */
+    /* ステータスバー（LV / HP / KR / TURN） */
     #statusBar {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       font-size: clamp(12px, 3.2vw, 15px);
       font-weight: bold;
-      padding: 4px 4px;
+      padding: 2px 4px;
     }
 
     .hp-group {
@@ -157,32 +169,22 @@
     }
 
     #hpOuter {
-      width: clamp(90px, 26vw, 140px);
+      width: clamp(85px, 24vw, 135px);
       height: 18px;
-      background: #400;
+      background: #600;
       border: 2px solid #fff;
-      position: relative;
       display: flex;
     }
 
-    #hpFill {
-      height: 100%;
-      background: var(--yellow);
-      width: 100%;
-    }
+    #hpFill { height: 100%; background: var(--yellow); width: 100%; }
+    #krFill { height: 100%; background: var(--purple); width: 0%; }
 
-    #krFill {
-      height: 100%;
-      background: var(--purple);
-      width: 0%;
-    }
-
-    /* アクションボタン（FIGHT / HEAL） */
+    /* 下部コマンドボタン（FIGHT / ITEM / MERCY） */
     #actionRow {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1.2fr 1fr 0.8fr;
+      gap: 8px;
     }
 
     .act-btn {
@@ -190,14 +192,14 @@
       border: 3px solid var(--orange);
       color: var(--orange);
       font-family: inherit;
-      font-size: clamp(15px, 4vw, 18px);
+      font-size: clamp(14px, 3.8vw, 17px);
       font-weight: bold;
-      padding: 8px;
+      padding: 7px 4px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .act-btn:disabled {
@@ -205,19 +207,19 @@
       cursor: not-allowed;
     }
 
-    .act-btn.ready {
+    .act-btn.active-cmd {
       border-color: var(--yellow);
       color: var(--yellow);
       box-shadow: 0 0 12px rgba(255, 255, 0, 0.5);
     }
 
-    /* スマホ用バーチャル十字キー */
+    /* スマホ用バーチャルパッド */
     #mobileControls {
       display: none;
       width: 100%;
       justify-content: space-between;
       align-items: center;
-      padding-top: 4px;
+      padding-top: 2px;
     }
 
     @media (pointer: coarse), (max-width: 768px) {
@@ -227,7 +229,7 @@
     .dpad {
       display: grid;
       grid-template-columns: repeat(3, 46px);
-      grid-template-rows: repeat(2, 42px);
+      grid-template-rows: repeat(2, 40px);
       gap: 4px;
     }
 
@@ -235,7 +237,7 @@
       background: rgba(255, 255, 255, 0.12);
       border: 2px solid rgba(255, 255, 255, 0.5);
       color: #fff;
-      font-size: 18px;
+      font-size: 16px;
       border-radius: 6px;
       display: flex;
       align-items: center;
@@ -246,41 +248,54 @@
       border-color: var(--yellow);
     }
 
-    /* タイトル＆ランキングモーダル */
+    #actionTapBtn {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 3px solid var(--yellow);
+      background: rgba(255, 255, 0, 0.15);
+      color: var(--yellow);
+      font-weight: bold;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    #actionTapBtn:active { background: rgba(255, 255, 0, 0.45); }
+
+    /* モーダル */
     #menuModal {
       position: fixed;
       inset: 0;
       z-index: 30;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.94);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .modal-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       border: 4px solid #fff;
       background: #000;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
     }
 
     .modal-box h1 {
-      font-size: clamp(22px, 6vw, 30px);
-      letter-spacing: 2px;
-      margin-bottom: 6px;
+      font-size: clamp(20px, 5.5vw, 26px);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
     }
 
     .rank-box {
       border: 2px solid #555;
-      padding: 10px;
-      margin: 14px 0;
-      max-height: 190px;
+      padding: 8px;
+      margin: 12px 0;
+      max-height: 170px;
       overflow-y: auto;
       text-align: left;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .rank-row {
@@ -298,9 +313,9 @@
   <!-- 上部バー -->
   <div id="topBar">
     <div id="authStatus" style="color: #aaa;">GUEST</div>
-    <div style="display:flex; gap:6px;">
+    <div style="display:flex; gap:5px;">
       <button id="bgmBtn" class="btn-retro">♪ BGM: ON</button>
-      <button id="loginBtn" class="btn-retro">GOOGLE LOGIN</button>
+      <button id="loginBtn" class="btn-retro">LOGIN</button>
       <button id="logoutBtn" class="btn-retro hidden">LOGOUT</button>
     </div>
   </div>
@@ -308,12 +323,15 @@
   <!-- メインバトル画面 -->
   <div id="gameContainer">
     <div id="bossArea">
-      <div id="bossSprite">💀</div>
-      <div id="bossHpWrap"><div id="bossHpBar"></div></div>
-      <div id="dialogueBox">* いい天気だな。花は咲き、鳥は歌っている…</div>
+      <div class="boss-row">
+        <canvas id="bossCanvas" width="42" height="48"></canvas>
+        <div id="speechBubble">* へへっ。じゅんびは いいか？</div>
+      </div>
     </div>
 
-    <canvas id="battleCanvas" width="320" height="240"></canvas>
+    <div id="battleBoxWrap">
+      <canvas id="battleCanvas" width="340" height="220"></canvas>
+    </div>
 
     <div id="statusBar">
       <div class="hp-group">
@@ -325,12 +343,13 @@
         </div>
         <span id="hpText">92/92</span>
       </div>
-      <div id="scoreText" style="color:var(--cyan);">SCORE: 0</div>
+      <div id="turnText" style="color:var(--cyan);">TURN 1/5</div>
     </div>
 
     <div id="actionRow">
       <button id="fightBtn" class="act-btn" disabled>⚔️ FIGHT</button>
-      <button id="healBtn" class="act-btn">🥧 HEAL (3)</button>
+      <button id="itemBtn" class="act-btn" disabled>🎒 ITEM</button>
+      <button id="mercyBtn" class="act-btn" disabled>✖ MERCY</button>
     </div>
 
     <!-- スマホ用操作パッド -->
@@ -343,43 +362,41 @@
         <button class="pad-btn" data-key="ArrowDown">▼</button>
         <button class="pad-btn" data-key="ArrowRight">▶</button>
       </div>
-      <div style="font-size:11px; color:#aaa; text-align:right; line-height:1.4;">
-        青ソウル時は ▲ でジャンプ！<br>
-        水色の骨は動かずにやり過ごせ！
+      <div style="font-size:10px; color:#aaa; text-align:center; line-height:1.4;">
+        青ソウル：▲でジャンプ<br>
+        水色骨：静止 / 橙骨：移動
       </div>
+      <button id="actionTapBtn">Z / 決定</button>
     </div>
   </div>
 
-  <!-- スタート / リザルトモーダル -->
+  <!-- タイトル・ランキングモーダル -->
   <div id="menuModal">
     <div class="modal-box">
-      <div style="font-size:48px; margin-bottom:6px;">💀</div>
+      <canvas id="titleBossCanvas" width="42" height="48" style="width:72px; height:82px; margin-bottom:4px;"></canvas>
       <h1 id="modalTitle">MEGALO DODGE</h1>
-      <p id="modalSub" style="font-size:12px; color:#aaa; margin-bottom:12px;">
-        矢印キー / WASD / 画面パッドで赤いタマシイを操作！
-      </p>
+      <p style="font-size:11px; color:#00e5ff; margin-bottom:10px;">- GENOCIDE EDITION -</p>
 
-      <div id="resultInfo" class="hidden" style="margin-bottom:12px; padding:8px; border:2px solid var(--yellow); color:var(--yellow);"></div>
+      <div id="resultInfo" class="hidden" style="margin-bottom:10px; padding:8px; border:2px solid var(--yellow); color:var(--yellow); font-size:13px;"></div>
 
-      <button id="startBtn" class="btn-retro" style="width:100%; padding:12px; font-size:18px; border-color:var(--yellow); color:var(--yellow);">
+      <button id="startBtn" class="btn-retro" style="width:100%; padding:11px; font-size:17px; border-color:var(--yellow); color:var(--yellow);">
         ♥ BATTLE START
       </button>
 
       <div class="rank-box">
-        <div style="color:var(--yellow); font-weight:bold; margin-bottom:6px;">★ WORLD RANKING (TOP 10)</div>
+        <div style="color:var(--yellow); font-weight:bold; margin-bottom:4px;">★ HALL OF FAME (TOP 10)</div>
         <div id="rankList">Loading...</div>
       </div>
 
-      <div style="font-size:11px; color:#888; text-align:left; line-height:1.5;">
-        ・<span style="color:#fff;">白い骨 / レーザー</span>：当たるとダメージ＋毒(KR)<br>
-        ・<span style="color:var(--cyan);">水色の骨</span>：止まっていれば当たらない<br>
-        ・<span style="color:var(--orange);">オレンジの骨</span>：動いていれば当たらない<br>
-        ・ターンを生き延びると <b>FIGHT</b> で反撃可能！
+      <div style="font-size:11px; color:#999; text-align:left; line-height:1.45;">
+        ・全5ターンの猛攻を生き延びてトドメを刺せ！<br>
+        ・<b>FIGHT</b>時は目押しバーを中央で止めて斬撃！<br>
+        ・PC: 矢印/WASD + Z(Enter) / スマホ: 画面パッド
       </div>
     </div>
   </div>
 
-  <!-- Firebase & ゲームロジック -->
+  <!-- Firebase & ゲームエンジン -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -402,14 +419,11 @@
     let currentUser = null;
     let bestScore = 0;
 
-    // --- 認証 & ランキング ---
     getRedirectResult(auth).catch(console.error);
 
     document.getElementById("loginBtn").addEventListener("click", async () => {
       try { await signInWithPopup(auth, provider); }
-      catch (e) {
-        if (e.code === "auth/popup-blocked") await signInWithRedirect(auth, provider);
-      }
+      catch (e) { if (e.code === "auth/popup-blocked") await signInWithRedirect(auth, provider); }
     });
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
@@ -429,7 +443,7 @@
       } else {
         loginBtn.classList.remove("hidden");
         logoutBtn.classList.add("hidden");
-        authStatus.textContent = "GUEST (ログインでランキング保存)";
+        authStatus.textContent = "GUEST";
         authStatus.style.color = "#aaa";
         bestScore = 0;
       }
@@ -452,8 +466,7 @@
         r++;
       });
     }, () => {
-      // Firestoreルール未設定時のフォールバック表示
-      document.getElementById("rankList").innerHTML = `<div style="color:#888;">ローカルモードでプレイ可能</div>`;
+      document.getElementById("rankList").innerHTML = `<div style="color:#888;">オフラインモード</div>`;
     });
 
     async function saveScore(sc) {
@@ -472,18 +485,125 @@
       return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
-    // --- Web Audio API (Megalovania風 チップチューンBGM & SE) ---
+    // --- ドット絵スプライト描画（ボス＆ガスターブラスター） ---
+    const bossCanvas = document.getElementById("bossCanvas");
+    const bossCtx = bossCanvas.getContext("2d");
+    const titleBossCanvas = document.getElementById("titleBossCanvas");
+    const titleBossCtx = titleBossCanvas.getContext("2d");
+
+    function drawSkeletonBoss(ctx, frame, glowingEye = false, sweating = false) {
+      ctx.clearRect(0, 0, 42, 48);
+      const bob = Math.sin(frame * 0.12) * 1.2;
+      const headY = 2 + bob;
+
+      // パーカー（青ジャケット）
+      ctx.fillStyle = "#1976d2";
+      ctx.fillRect(8, 22, 26, 15);
+      // 白いインナーシャツ
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(17, 22, 8, 15);
+      // ズボン（黒＋白ライン）
+      ctx.fillStyle = "#111111";
+      ctx.fillRect(10, 37, 9, 7);
+      ctx.fillRect(23, 37, 9, 7);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(10, 38, 1, 5);
+      ctx.fillRect(31, 38, 1, 5);
+      // ピンクのスリッパ
+      ctx.fillStyle = "#ff80ab";
+      ctx.fillRect(9, 44, 10, 3);
+      ctx.fillRect(23, 44, 10, 3);
+
+      // 頭蓋骨
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(11, headY, 20, 14);
+      ctx.fillRect(9, headY + 4, 24, 9);
+      ctx.fillRect(13, headY + 14, 16, 5);
+
+      // 目のくぼみ
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(13, headY + 6, 5, 5);
+      ctx.fillRect(24, headY + 6, 5, 5);
+
+      // 瞳（覚醒時は左目が水色と黄色で高速点滅）
+      if (glowingEye) {
+        ctx.fillStyle = frame % 6 < 3 ? "#00e5ff" : "#ffff00";
+        ctx.fillRect(25, headY + 7, 3, 3);
+        // 目の光炎エフェクト
+        ctx.fillRect(28, headY + 5, 3, 2);
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(15, headY + 8, 2, 2);
+        ctx.fillRect(25, headY + 8, 2, 2);
+      }
+
+      // 鼻＆ニヤリとした歯
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(20, headY + 11, 2, 2);
+      ctx.fillRect(14, headY + 15, 14, 1);
+      ctx.fillRect(16, headY + 14, 1, 3);
+      ctx.fillRect(19, headY + 14, 1, 3);
+      ctx.fillRect(22, headY + 14, 1, 3);
+      ctx.fillRect(25, headY + 14, 1, 3);
+
+      // 汗（後半ターン）
+      if (sweating && frame % 20 < 12) {
+        ctx.fillStyle = "#00e5ff";
+        ctx.fillRect(10, headY + 2, 2, 3);
+      }
+    }
+
+    drawSkeletonBoss(titleBossCtx, 0, true, false);
+
+    function drawGasterBlaster(ctx, x, y, angle, openRatio, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.scale(scale, scale);
+
+      const jawOffset = openRatio * 8;
+      // 頭蓋骨本体
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-16, -14 - jawOffset * 0.4, 28, 28);
+      ctx.fillRect(12, -10 - jawOffset, 12, 12); // 上顎
+      ctx.fillRect(12, 2 + jawOffset, 12, 8);    // 下顎
+      // 角
+      ctx.fillRect(-22, -16, 8, 6);
+      ctx.fillRect(-22, 10, 8, 6);
+
+      // 黒い眼窩と光る瞳
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, -10 - jawOffset * 0.4, 7, 6);
+      ctx.fillRect(0, 4 + jawOffset * 0.4, 7, 6);
+      ctx.fillStyle = "#00e5ff";
+      ctx.fillRect(3, -8 - jawOffset * 0.4, 3, 3);
+      ctx.fillRect(3, 6 + jawOffset * 0.4, 3, 3);
+
+      // 口内の発光コア
+      if (openRatio > 0.2) {
+        ctx.fillStyle = "#00e5ff";
+        ctx.fillRect(8, -4, 10, 8);
+      }
+      ctx.restore();
+    }
+
+    // --- Web Audio API (フルチップチューンBGM・ドラム・ボイスSE) ---
     let audioCtx = null;
     let bgmOn = true;
     let bgmTimer = null;
-    let noteIdx = 0;
+    let step = 0;
 
-    // 特徴的なDマイナー・リフの周波数配列
-    const riffNotes = [
+    const leadSeq = [
       293.66, 293.66, 587.33, 0, 440.00, 0, 0, 415.30, 0, 392.00, 0, 349.23, 0, 293.66, 349.23, 392.00,
       261.63, 261.63, 587.33, 0, 440.00, 0, 0, 415.30, 0, 392.00, 0, 349.23, 0, 293.66, 349.23, 392.00,
       246.94, 246.94, 587.33, 0, 440.00, 0, 0, 415.30, 0, 392.00, 0, 349.23, 0, 293.66, 349.23, 392.00,
       233.08, 233.08, 587.33, 0, 440.00, 0, 0, 415.30, 0, 392.00, 0, 349.23, 0, 293.66, 349.23, 392.00
+    ];
+    const bassSeq = [
+      146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83,
+      130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81,
+      123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47,
+      116.54, 116.54, 116.54, 116.54, 116.54, 116.54, 116.54, 116.54
     ];
 
     function initAudio() {
@@ -491,7 +611,7 @@
       if (audioCtx.state === "suspended") audioCtx.resume();
     }
 
-    function beep(freq, type = "square", dur = 0.09, vol = 0.08, slide = null) {
+    function playSound(freq, type = "square", dur = 0.09, vol = 0.08, slide = null) {
       if (!bgmOn || !freq) return;
       initAudio();
       const osc = audioCtx.createOscillator();
@@ -505,20 +625,38 @@
       osc.start(); osc.stop(audioCtx.currentTime + dur);
     }
 
+    function playNoise(dur = 0.05, vol = 0.04) {
+      if (!bgmOn) return;
+      initAudio();
+      const bufSize = audioCtx.sampleRate * dur;
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      src.connect(g); g.connect(audioCtx.destination);
+      src.start();
+    }
+
     function startBgm() {
       stopBgm();
       if (!bgmOn) return;
       initAudio();
-      noteIdx = 0;
+      step = 0;
       bgmTimer = setInterval(() => {
         if (!gameRunning || !bgmOn) return;
-        const f = riffNotes[noteIdx % riffNotes.length];
-        if (f > 0) {
-          beep(f, "square", 0.11, 0.065);
-          beep(f * 0.5, "triangle", 0.11, 0.07);
-        }
-        noteIdx++;
-      }, 125);
+        const f = leadSeq[step % leadSeq.length];
+        const b = bassSeq[Math.floor(step / 2) % bassSeq.length];
+        if (f > 0) playSound(f, "square", 0.10, 0.055);
+        if (step % 2 === 0) playSound(b, "triangle", 0.14, 0.075);
+        if (step % 4 === 0) playSound(75, "sine", 0.08, 0.12, 30); // キック
+        if (step % 4 === 2) playNoise(0.07, 0.05); // スネア
+        else playNoise(0.025, 0.02); // ハイハット
+        step++;
+      }, 122);
     }
 
     function stopBgm() {
@@ -532,68 +670,103 @@
       else if (gameRunning) startBgm();
     });
 
-    // --- バトルシステム & 弾幕エンジン ---
+    // --- タイプライター演出（ボイス付き） ---
+    let typeInterval = null;
+    function sayText(fullText) {
+      clearInterval(typeInterval);
+      const el = document.getElementById("speechBubble");
+      el.textContent = "";
+      let idx = 0;
+      typeInterval = setInterval(() => {
+        if (idx < fullText.length) {
+          el.textContent += fullText[idx];
+          if (idx % 2 === 0 && fullText[idx] !== " ") playSound(145, "square", 0.03, 0.03);
+          idx++;
+        } else {
+          clearInterval(typeInterval);
+        }
+      }, 28);
+    }
+
+    // --- バトルステート & 弾幕エンジン ---
     const canvas = document.getElementById("battleCanvas");
     const ctx = canvas.getContext("2d");
 
     function resizeCanvas() {
-      const w = Math.min(window.innerWidth - 28, 420);
-      const h = Math.min(window.innerHeight * 0.36, 250);
-      canvas.width = Math.max(260, w);
-      canvas.height = Math.max(180, h);
+      const w = Math.min(window.innerWidth - 24, 440);
+      const h = Math.min(window.innerHeight * 0.35, 240);
+      canvas.width = Math.max(270, w);
+      canvas.height = Math.max(185, h);
     }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
     let gameRunning = false;
-    let phase = "ENEMY_TURN"; // ENEMY_TURN | PLAYER_TURN
-    let turnCount = 1;
+    // フェーズ: ENEMY_TURN | CMD_SELECT | ITEM_MENU | FIGHT_BAR | MERCY_END
+    let phase = "ENEMY_TURN";
+    let turn = 1;
+    const MAX_TURNS = 5;
     let turnTimer = 0;
+    let globalFrame = 0;
+    let shakeFrames = 0;
+    let blackoutAlpha = 0;
     let score = 0;
-    let bossHp = 100;
-    let healItems = 3;
 
-    // プレイヤー（ソウル）
+    let hp = 92, maxHp = 92, karma = 0;
     const soul = {
-      x: 160, y: 120, r: 7,
-      speed: 3.4,
-      mode: "RED", // RED (自由移動) | BLUE (重力ジャンプ)
-      vy: 0,
-      grounded: false,
-      invuln: 0,
-      moving: false
+      x: 170, y: 120, r: 7, speed: 3.5,
+      mode: "RED", vy: 0, grounded: false, invuln: 0, moving: false
     };
 
-    let hp = 92;
-    let maxHp = 92;
-    let karma = 0; // 毒ダメージ蓄積
+    let inventory = [
+      { name: "バタースコッチパイ", heal: 92, desc: "HP全回復" },
+      { name: "インスタント麺", heal: 60, desc: "HP+60" },
+      { name: "伝説のヒーロー", heal: 40, desc: "HP+40" }
+    ];
+    let selectedItemIdx = 0;
+
+    // 目押し攻撃バー
+    let barX = 0;
+    let barSpeed = 6.5;
+    let slashAnim = 0;
+    let slashDamageText = "";
 
     let bones = [];
     let blasters = [];
+    let platforms = [];
     let keys = {};
 
-    // キーボード入力
-    window.addEventListener("keydown", (e) => { keys[e.key] = true; });
+    window.addEventListener("keydown", (e) => {
+      if (!keys[e.key]) {
+        keys[e.key] = true;
+        handleConfirmInput(e.key);
+      }
+    });
     window.addEventListener("keyup", (e) => { keys[e.key] = false; });
 
-    // スマホバーチャルパッド入力
     document.querySelectorAll(".pad-btn").forEach((btn) => {
       const k = btn.dataset.key;
-      btn.addEventListener("touchstart", (e) => { e.preventDefault(); keys[k] = true; }, { passive: false });
+      btn.addEventListener("touchstart", (e) => { e.preventDefault(); keys[k] = true; handleConfirmInput(k); }, { passive: false });
       btn.addEventListener("touchend", (e) => { e.preventDefault(); keys[k] = false; }, { passive: false });
-      btn.addEventListener("mousedown", () => { keys[k] = true; });
+      btn.addEventListener("mousedown", () => { keys[k] = true; handleConfirmInput(k); });
       btn.addEventListener("mouseup", () => { keys[k] = false; });
     });
 
-    // タッチ直接ドラッグでも操作可能にする
-    let touchActive = false;
-    let lastTouch = { x: 0, y: 0 };
+    document.getElementById("actionTapBtn").addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      handleConfirmInput("Enter");
+    }, { passive: false });
+    document.getElementById("actionTapBtn").addEventListener("click", () => handleConfirmInput("Enter"));
+
+    // タッチスライド操作
+    let touchActive = false, lastTouch = { x: 0, y: 0 };
     canvas.addEventListener("touchstart", (e) => {
+      if (phase === "FIGHT_BAR") { handleConfirmInput("Enter"); return; }
       touchActive = true;
       lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     }, { passive: true });
     canvas.addEventListener("touchmove", (e) => {
-      if (!touchActive) return;
+      if (!touchActive || phase !== "ENEMY_TURN") return;
       const dx = e.touches[0].clientX - lastTouch.x;
       const dy = e.touches[0].clientY - lastTouch.y;
       lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -604,117 +777,148 @@
     }, { passive: true });
     canvas.addEventListener("touchend", () => { touchActive = false; });
 
-    const dialogues = [
-      "* いい天気だな。花は咲き、鳥は歌っている…",
-      "* なぜ いきなり 必殺技を 使わないかって？",
-      "* おまえが いつまで 避け続けられるか 見ものだぜ。",
-      "* 骨の髄まで 味わうといい。",
-      "* そろそろ 本気を 出させてもらうぜ！"
-    ];
+    function handleConfirmInput(key) {
+      if (!gameRunning) return;
+      const isConfirm = key === "Enter" || key === "z" || key === "Z" || key === " ";
 
-    function setDialogue(text) {
-      document.getElementById("dialogueBox").textContent = text;
+      if (phase === "FIGHT_BAR" && isConfirm) {
+        executeSlash();
+      } else if (phase === "ITEM_MENU") {
+        if (key === "ArrowUp" || key === "w") {
+          selectedItemIdx = (selectedItemIdx + inventory.length - 1) % inventory.length;
+          playSound(600, "sine", 0.04, 0.05);
+        } else if (key === "ArrowDown" || key === "s") {
+          selectedItemIdx = (selectedItemIdx + 1) % inventory.length;
+          playSound(600, "sine", 0.04, 0.05);
+        } else if (isConfirm && inventory.length > 0) {
+          const item = inventory.splice(selectedItemIdx, 1)[0];
+          hp = Math.min(maxHp, hp + item.heal);
+          karma = 0;
+          selectedItemIdx = 0;
+          playSound(523, "sine", 0.25, 0.12, 1046);
+          sayText(`* ${item.name}を つかった！ HPが かいふくした！`);
+          updateHud();
+          setTimeout(() => { if (gameRunning) nextEnemyTurn(); }, 950);
+        }
+      }
     }
 
-    function updateHud() {
-      const displayHp = Math.max(0, Math.ceil(hp));
-      document.getElementById("hpText").textContent = `${displayHp}/${maxHp}`;
-      const pureHpPct = Math.max(0, ((hp - karma) / maxHp) * 100);
-      const karmaPct = Math.max(0, (karma / maxHp) * 100);
-      document.getElementById("hpFill").style.width = `${pureHpPct}%`;
-      document.getElementById("krFill").style.width = `${karmaPct}%`;
-      document.getElementById("scoreText").textContent = `SCORE: ${score.toLocaleString()}`;
-      document.getElementById("bossHpBar").style.width = `${Math.max(0, bossHp)}%`;
+    function setCommandButtons(enabled) {
+      ["fightBtn", "itemBtn", "mercyBtn"].forEach((id) => {
+        const b = document.getElementById(id);
+        b.disabled = !enabled;
+        b.classList.toggle("active-cmd", enabled);
+      });
+      document.getElementById("itemBtn").disabled = !enabled || inventory.length === 0;
     }
 
-    // 攻撃パターン生成
-    function spawnBone(x, y, w, h, vx, vy, color = "WHITE") {
-      bones.push({ x, y, w, h, vx, vy, color });
+    document.getElementById("fightBtn").addEventListener("click", () => {
+      if (phase !== "CMD_SELECT" && phase !== "ITEM_MENU") return;
+      phase = "FIGHT_BAR";
+      barX = 10;
+      barSpeed = 5.5 + turn * 0.7;
+      setCommandButtons(false);
+    });
+
+    document.getElementById("itemBtn").addEventListener("click", () => {
+      if (phase !== "CMD_SELECT" || inventory.length === 0) return;
+      phase = "ITEM_MENU";
+      selectedItemIdx = 0;
+    });
+
+    document.getElementById("mercyBtn").addEventListener("click", () => {
+      if (phase !== "CMD_SELECT" && phase !== "ITEM_MENU") return;
+      setCommandButtons(false);
+      sayText("* にがす？ へへっ… おまえが やってきたことを わすれたのか？");
+      setTimeout(() => { if (gameRunning) nextEnemyTurn(); }, 1300);
+    });
+
+    function executeSlash() {
+      phase = "SLASH_ANIM";
+      slashAnim = 36;
+      const center = canvas.width / 2;
+      const accuracy = Math.max(0.2, 1 - Math.abs(barX - center) / (canvas.width / 2));
+      score += Math.round(1500 * accuracy * turn);
+
+      playSound(980, "sawtooth", 0.22, 0.14, 140);
+
+      if (turn >= MAX_TURNS) {
+        // 最終ターンでトドメ！
+        slashDamageText = "9999999";
+        shakeFrames = 25;
+        sayText("* ……っ！ まさか…… ほんとうに……");
+        setTimeout(() => { if (gameRunning) endGame(true); }, 1400);
+      } else {
+        // 紙一重で回避する原作演出
+        slashDamageText = "MISS";
+        const bossEl = document.getElementById("bossCanvas");
+        bossEl.classList.add("boss-dodge");
+        setTimeout(() => bossEl.classList.remove("boss-dodge"), 550);
+        sayText("* ヒュッ！ 「おっと、あぶないところだったぜ」");
+        setTimeout(() => { if (gameRunning) nextEnemyTurn(); }, 1100);
+      }
     }
 
-    function spawnBlaster(x, y, angle, delay = 48) {
-      beep(320, "sawtooth", 0.25, 0.08, 780);
-      blasters.push({ x, y, angle, timer: delay, firing: 0, width: 28 });
+    function nextEnemyTurn() {
+      turn++;
+      startEnemyTurn();
     }
 
     function startEnemyTurn() {
       phase = "ENEMY_TURN";
       bones = [];
       blasters = [];
-      const fightBtn = document.getElementById("fightBtn");
-      fightBtn.disabled = true;
-      fightBtn.classList.remove("ready");
+      platforms = [];
+      blackoutAlpha = 0;
+      setCommandButtons(false);
+      document.getElementById("turnText").textContent = `TURN ${turn}/${MAX_TURNS}`;
 
-      // 偶数ターンは重力（青ソウル）モード！
-      if (turnCount % 2 === 0) {
+      // ターンごとのギミック設定
+      if (turn === 2 || turn === 4) {
         soul.mode = "BLUE";
         soul.vy = 0;
         canvas.style.borderColor = "#0088ff";
-        beep(220, "sine", 0.2, 0.1, 110);
+        // 空中足場（プラットフォーム）を配置
+        platforms.push({ x: 30, y: canvas.height - 58, w: 75, vx: 1.4 });
+        platforms.push({ x: canvas.width - 110, y: canvas.height - 96, w: 75, vx: -1.4 });
       } else {
         soul.mode = "RED";
         canvas.style.borderColor = "#ffffff";
       }
 
-      turnTimer = 360 + Math.min(turnCount * 30, 180); // 6〜9秒間耐える
-      setDialogue(dialogues[(turnCount - 1) % dialogues.length]);
+      const turnQuotes = [
+        "* いい天気だな。花は咲き、鳥は歌っている…",
+        "* 重力を 操られる 気分は どうだい？",
+        "* 水色の骨は 動かなければ 当たらないぜ。",
+        "* そろそろ 本気で いかせてもらうか。",
+        "* これが オレの 最後の 必殺技だ！！"
+      ];
+      sayText(turnQuotes[turn - 1] || turnQuotes[0]);
+      turnTimer = 390 + turn * 35;
     }
 
-    function startPlayerTurn() {
-      phase = "PLAYER_TURN";
+    function enterPlayerCommandPhase() {
+      phase = "CMD_SELECT";
       bones = [];
       blasters = [];
+      platforms = [];
+      blackoutAlpha = 0;
       soul.mode = "RED";
       canvas.style.borderColor = "#ffff00";
-      score += 500 * turnCount;
-      setDialogue("* チャンスだ！ [FIGHT] で攻撃するか [HEAL] で回復しろ！");
-
-      const fightBtn = document.getElementById("fightBtn");
-      fightBtn.disabled = false;
-      fightBtn.classList.add("ready");
+      score += 600 * turn;
+      setCommandButtons(true);
+      sayText(turn >= MAX_TURNS
+        ? "* ゼェ… ゼェ… ついに スキが できたぞ！ [FIGHT] で決めろ！"
+        : "* コマンドを えらべ！ ([FIGHT] で反撃 / [ITEM] で回復)");
     }
 
-    // FIGHT（反撃）ボタン
-    document.getElementById("fightBtn").addEventListener("click", () => {
-      if (phase !== "PLAYER_TURN" || !gameRunning) return;
-      beep(880, "sawtooth", 0.18, 0.12, 180);
-      const bossEl = document.getElementById("bossSprite");
-
-      // 最後のトドメ以外はスタイリッシュに回避しつつ削る演出
-      bossHp -= 20;
-      score += 1200;
-      bossEl.classList.remove("boss-dodge");
-      void bossEl.offsetWidth;
-      bossEl.classList.add("boss-dodge");
-
-      if (bossHp <= 0) {
-        victory();
-        return;
-      }
-
-      setDialogue("* ヒュッ！ 「おっと、あぶないところだったぜ」");
-      turnCount++;
-      setTimeout(() => { if (gameRunning) startEnemyTurn(); }, 900);
-    });
-
-    // HEAL（回復アイテム）ボタン
-    document.getElementById("healBtn").addEventListener("click", () => {
-      if (!gameRunning || healItems <= 0) return;
-      healItems--;
-      hp = Math.min(maxHp, hp + 45);
-      karma = 0;
-      beep(523, "sine", 0.22, 0.12, 1046);
-      document.getElementById("healBtn").textContent = `🥧 HEAL (${healItems})`;
-      if (healItems === 0) document.getElementById("healBtn").disabled = true;
-      updateHud();
-    });
-
-    function damagePlayer(amount = 8) {
+    function damagePlayer(dmg = 8) {
       if (soul.invuln > 0) return;
-      hp -= amount;
-      karma = Math.min(hp - 1, karma + 6);
-      soul.invuln = 28;
-      beep(140, "sawtooth", 0.12, 0.12, 70);
+      hp -= dmg;
+      karma = Math.min(hp - 1, karma + 7);
+      soul.invuln = 26;
+      shakeFrames = 6;
+      playSound(130, "sawtooth", 0.11, 0.12, 65);
       if (hp <= 0) {
         hp = 0;
         updateHud();
@@ -722,22 +926,32 @@
       }
     }
 
+    function updateHud() {
+      const dispHp = Math.max(0, Math.ceil(hp));
+      document.getElementById("hpText").textContent = `${dispHp}/${maxHp}`;
+      const purePct = Math.max(0, ((hp - karma) / maxHp) * 100);
+      const krPct = Math.max(0, (karma / maxHp) * 100);
+      document.getElementById("hpFill").style.width = `${purePct}%`;
+      document.getElementById("krFill").style.width = `${krPct}%`;
+    }
+
     function startGame() {
       gameRunning = true;
       hp = maxHp = 92;
       karma = 0;
-      bossHp = 100;
-      turnCount = 1;
+      turn = 1;
       score = 0;
-      healItems = 3;
+      inventory = [
+        { name: "バタースコッチパイ", heal: 92, desc: "HP全回復" },
+        { name: "インスタント麺", heal: 60, desc: "HP+60" },
+        { name: "伝説のヒーロー", heal: 40, desc: "HP+40" }
+      ];
       soul.x = canvas.width / 2;
       soul.y = canvas.height / 2;
       soul.invuln = 0;
 
-      document.getElementById("healBtn").textContent = "🥧 HEAL (3)";
-      document.getElementById("healBtn").disabled = false;
       document.getElementById("menuModal").classList.add("hidden");
-
+      updateHud();
       startBgm();
       startEnemyTurn();
     }
@@ -746,10 +960,10 @@
       gameRunning = false;
       stopBgm();
       if (isWin) {
-        score += 5000;
-        beep(659, "square", 0.4, 0.12, 1318);
+        score += Math.round(hp * 50) + 5000;
+        playSound(587, "square", 0.4, 0.12, 1174);
       } else {
-        beep(180, "sawtooth", 0.5, 0.15, 45);
+        playSound(160, "sawtooth", 0.55, 0.15, 45);
       }
 
       await saveScore(score);
@@ -758,21 +972,25 @@
       const title = document.getElementById("modalTitle");
       const res = document.getElementById("resultInfo");
 
-      title.textContent = isWin ? "YOU WON!!" : "GAME OVER";
+      title.textContent = isWin ? "GENOCIDE CLEARED!!" : "YOU DIED...";
       title.style.color = isWin ? "#ffff00" : "#ff0022";
       res.classList.remove("hidden");
-      res.textContent = `FINAL SCORE: ${score.toLocaleString()} pts (TURN ${turnCount})`;
+      res.innerHTML = `SCORE: <b>${score.toLocaleString()}</b> pts<br>REACHED: TURN ${turn}/${MAX_TURNS}`;
       document.getElementById("startBtn").textContent = "♥ RETRY";
       modal.classList.remove("hidden");
     }
 
-    function victory() {
-      endGame(true);
-    }
-
     document.getElementById("startBtn").addEventListener("click", startGame);
 
-    // ハート描画
+    function spawnBone(x, y, w, h, vx, vy, color = "WHITE") {
+      bones.push({ x, y, w, h, vx, vy, color });
+    }
+
+    function spawnBlaster(x, y, angle, delay = 44, rotSpeed = 0) {
+      playSound(310, "sawtooth", 0.22, 0.08, 820);
+      blasters.push({ x, y, angle, rotSpeed, timer: delay, maxDelay: delay, firing: 0, width: 26 });
+    }
+
     function drawHeart(x, y, color) {
       ctx.save();
       ctx.translate(x, y);
@@ -786,199 +1004,310 @@
     }
 
     // メインループ
-    function update() {
-      requestAnimationFrame(update);
+    function loop() {
+      requestAnimationFrame(loop);
+      globalFrame++;
+
+      // ボスアニメーション更新
+      drawSkeletonBoss(bossCtx, globalFrame, turn >= 3 || phase === "ENEMY_TURN", turn >= 4);
+
+      ctx.save();
+      if (shakeFrames > 0) {
+        shakeFrames--;
+        ctx.translate((Math.random() - 0.5) * 7, (Math.random() - 0.5) * 7);
+      }
+
       ctx.fillStyle = "#000000";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      if (!gameRunning) return;
+      if (!gameRunning) { ctx.restore(); return; }
 
-      score += 1;
-
-      // 毒（KARMA）スリップダメージ
+      // KARMA毒スリップ
       if (karma > 0 && hp > 1) {
-        const drain = 0.08;
-        hp = Math.max(1, hp - drain);
-        karma = Math.max(0, karma - drain);
+        const d = 0.075;
+        hp = Math.max(1, hp - d);
+        karma = Math.max(0, karma - d);
       }
-
       if (soul.invuln > 0) soul.invuln--;
 
-      // プレイヤー移動処理
-      const prevX = soul.x;
-      const prevY = soul.y;
-      const left = keys["ArrowLeft"] || keys["a"] || keys["A"];
-      const right = keys["ArrowRight"] || keys["d"] || keys["D"];
-      const up = keys["ArrowUp"] || keys["w"] || keys["W"];
-      const down = keys["ArrowDown"] || keys["s"] || keys["S"];
-
-      if (left) soul.x -= soul.speed;
-      if (right) soul.x += soul.speed;
-
-      if (soul.mode === "RED") {
-        if (up) soul.y -= soul.speed;
-        if (down) soul.y += soul.speed;
-      } else {
-        // 青ソウル（重力ジャンプモード）
-        if (up && soul.grounded) {
-          soul.vy = -7.6;
-          soul.grounded = false;
-          beep(440, "sine", 0.08, 0.06, 660);
-        }
-        soul.vy += 0.36; // 重力
-        soul.y += soul.vy;
-        if (soul.y >= canvas.height - soul.r - 4) {
-          soul.y = canvas.height - soul.r - 4;
-          soul.vy = 0;
-          soul.grounded = true;
-        }
+      // --- フェーズ別描画＆処理 ---
+      if (phase === "CMD_SELECT") {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 14px monospace";
+        ctx.fillText("* 骨の 気配が 立ち込めている。", 18, 36);
+        ctx.fillStyle = "#ffff00";
+        ctx.fillText(`* 残りアイテム: ${inventory.length}個`, 18, 64);
+        ctx.fillStyle = "#00e5ff";
+        ctx.fillText("* 下のボタンから行動を選択！", 18, 92);
       }
-
-      // 枠内制限
-      const pad = soul.r + 3;
-      soul.x = Math.max(pad, Math.min(canvas.width - pad, soul.x));
-      soul.y = Math.max(pad, Math.min(canvas.height - pad, soul.y));
-
-      if (!touchActive) {
-        soul.moving = Math.hypot(soul.x - prevX, soul.y - prevY) > 0.2;
+      else if (phase === "ITEM_MENU") {
+        ctx.fillStyle = "#ffff00";
+        ctx.font = "bold 14px monospace";
+        ctx.fillText("【アイテムを選択 (上下で移動 / Z・決定で使用)】", 14, 28);
+        inventory.forEach((it, idx) => {
+          const y = 60 + idx * 32;
+          if (idx === selectedItemIdx) {
+            drawHeart(22, y - 4, "#ff0022");
+            ctx.fillStyle = "#ffff00";
+          } else {
+            ctx.fillStyle = "#ffffff";
+          }
+          ctx.fillText(`${it.name} (${it.desc})`, 38, y);
+        });
       }
+      else if (phase === "FIGHT_BAR") {
+        // 原作風目押しターゲットゲージ
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        ctx.strokeStyle = "#00e676";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(20, cy - 35, canvas.width - 40, 70);
 
-      // --- 敵ターンの攻撃パターン生成 ---
-      if (phase === "ENEMY_TURN") {
+        // 中央クリティカルゾーン
+        ctx.fillStyle = "rgba(255, 255, 0, 0.25)";
+        ctx.fillRect(cx - 16, cy - 33, 32, 66);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(cx - 2, cy - 35, 4, 70);
+
+        // 移動バー
+        barX += barSpeed;
+        if (barX > canvas.width - 24) barX = 24;
+        ctx.fillStyle = globalFrame % 4 < 2 ? "#ffffff" : "#ff0022";
+        ctx.fillRect(barX - 4, cy - 42, 8, 84);
+
+        ctx.fillStyle = "#ffff00";
+        ctx.font = "bold 13px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("中央の白い線に合わせて Z / 決定 を押せ！", cx, cy + 56);
+        ctx.textAlign = "left";
+      }
+      else if (phase === "SLASH_ANIM") {
+        slashAnim--;
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        // 赤い斬撃エフェクト
+        ctx.strokeStyle = "#ff0022";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(cx - 45, cy - 35);
+        ctx.lineTo(cx + 45, cy + 35);
+        ctx.stroke();
+
+        ctx.font = "bold 28px monospace";
+        ctx.textAlign = "center";
+        ctx.fillStyle = slashDamageText === "MISS" ? "#aaaaaa" : "#ff0022";
+        ctx.fillText(slashDamageText, cx, cy - 12);
+        ctx.textAlign = "left";
+      }
+      else if (phase === "ENEMY_TURN") {
+        score += 2;
         turnTimer--;
-        const elapsed = turnTimer;
 
-        if (soul.mode === "BLUE") {
-          // 青ソウル時は下から骨のウェーブが迫る
-          if (elapsed % 44 === 0) {
-            const h = 34 + Math.random() * 28;
-            const speed = 3.2 + turnCount * 0.35;
-            spawnBone(canvas.width + 10, canvas.height - h, 12, h, -speed, 0, "WHITE");
-            // 上部にも天井骨
-            spawnBone(canvas.width + 10, 0, 12, canvas.height - h - 62, -speed, 0, "WHITE");
-          }
+        // プレイヤー移動
+        const prevX = soul.x, prevY = soul.y;
+        const left = keys["ArrowLeft"] || keys["a"] || keys["A"];
+        const right = keys["ArrowRight"] || keys["d"] || keys["D"];
+        const up = keys["ArrowUp"] || keys["w"] || keys["W"];
+        const down = keys["ArrowDown"] || keys["s"] || keys["S"];
+
+        if (left) soul.x -= soul.speed;
+        if (right) soul.x += soul.speed;
+
+        if (soul.mode === "RED") {
+          if (up) soul.y -= soul.speed;
+          if (down) soul.y += soul.speed;
         } else {
-          // 赤ソウル時は四方からの骨＋色付き骨＋ガスターブラスター
-          if (elapsed % Math.max(26, 46 - turnCount * 3) === 0) {
-            const r = Math.random();
-            const spd = 2.8 + turnCount * 0.3;
-            if (r < 0.25) {
-              // 水色（止まれば無傷）縦ビーム骨
-              spawnBone(-14, 0, 14, canvas.height, spd, 0, "CYAN");
-            } else if (r < 0.45) {
-              // オレンジ（動けば無傷）縦ビーム骨
-              spawnBone(canvas.width + 14, 0, 14, canvas.height, -spd, 0, "ORANGE");
-            } else {
-              // 上下ギャップ付きの白骨
-              const gapY = 30 + Math.random() * (canvas.height - 95);
-              spawnBone(-14, 0, 12, gapY, spd, 0, "WHITE");
-              spawnBone(-14, gapY + 58, 12, canvas.height - (gapY + 58), spd, 0, "WHITE");
-            }
+          // 青ソウル（重力＆足場乗り）
+          if (up && soul.grounded) {
+            soul.vy = -7.8;
+            soul.grounded = false;
+            playSound(440, "sine", 0.07, 0.06, 660);
           }
+          soul.vy += 0.36;
+          soul.y += soul.vy;
+          soul.grounded = false;
 
-          // ガスターブラスター（極太レーザー）
-          if (elapsed % Math.max(65, 105 - turnCount * 6) === 0) {
-            const side = Math.floor(Math.random() * 2);
-            if (side === 0) {
-              // 横レーザー
-              spawnBlaster(20, soul.y, 0, 44);
+          // 足場（プラットフォーム）判定
+          platforms.forEach((p) => {
+            p.x += p.vx;
+            if (p.x < 10 || p.x + p.w > canvas.width - 10) p.vx *= -1;
+            ctx.fillStyle = "#00e676";
+            ctx.fillRect(p.x, p.y, p.w, 6);
+
+            if (soul.vy >= 0 &&
+                soul.x >= p.x - 4 && soul.x <= p.x + p.w + 4 &&
+                soul.y + soul.r >= p.y && soul.y + soul.r <= p.y + 12) {
+              soul.y = p.y - soul.r;
+              soul.vy = 0;
+              soul.grounded = true;
+              soul.x += p.vx;
+            }
+          });
+
+          if (soul.y >= canvas.height - soul.r - 4) {
+            soul.y = canvas.height - soul.r - 4;
+            soul.vy = 0;
+            soul.grounded = true;
+          }
+        }
+
+        const pad = soul.r + 3;
+        soul.x = Math.max(pad, Math.min(canvas.width - pad, soul.x));
+        soul.y = Math.max(pad, Math.min(canvas.height - pad, soul.y));
+        if (!touchActive) soul.moving = Math.hypot(soul.x - prevX, soul.y - prevY) > 0.2;
+
+        // --- ターン別・本格弾幕スクリプト ---
+        if (turn === 1) {
+          // ターン1: 上下ギャップ骨＋単発ブラスター
+          if (turnTimer % 38 === 0) {
+            const gapY = 30 + Math.random() * (canvas.height - 95);
+            spawnBone(-12, 0, 11, gapY, 3.3, 0, "WHITE");
+            spawnBone(-12, gapY + 56, 11, canvas.height - (gapY + 56), 3.3, 0, "WHITE");
+          }
+          if (turnTimer % 95 === 0) spawnBlaster(24, soul.y, 0, 44);
+        }
+        else if (turn === 2) {
+          // ターン2: 青ソウル＋下層の骨の海＋上空骨
+          if (turnTimer % 18 === 0) {
+            spawnBone(canvas.width + 10, canvas.height - 16, 12, 16, -3.6, 0, "WHITE");
+          }
+          if (turnTimer % 58 === 0) {
+            spawnBone(canvas.width + 10, 0, 12, 52, -3.2, 0, "WHITE");
+          }
+        }
+        else if (turn === 3) {
+          // ターン3: 水色（静止）＆オレンジ（移動）骨ミックス
+          if (turnTimer % 46 === 0) {
+            const isCyan = Math.random() < 0.5;
+            spawnBone(isCyan ? -14 : canvas.width + 14, 0, 14, canvas.height, isCyan ? 3.5 : -3.5, 0, isCyan ? "CYAN" : "ORANGE");
+          }
+          if (turnTimer % 85 === 0) spawnBlaster(soul.x, 24, Math.PI / 2, 42);
+        }
+        else if (turn === 4) {
+          // ターン4: 青ソウル＋高速骨ウェーブ＋横ブラスター
+          if (turnTimer % 34 === 0) {
+            const h = 28 + Math.random() * 24;
+            spawnBone(canvas.width + 10, canvas.height - h, 11, h, -4.2, 0, "WHITE");
+          }
+          if (turnTimer % 90 === 0) spawnBlaster(canvas.width - 24, canvas.height - 75, Math.PI, 44);
+        }
+        else {
+          // ターン5（最終発狂）: 暗転ブラックアウト＋回転＆十字ブラスター＋骨嵐
+          if (turnTimer === 260 || turnTimer === 140) {
+            blackoutAlpha = 1.0;
+            playSound(90, "square", 0.15, 0.12);
+          }
+          if (blackoutAlpha > 0) blackoutAlpha = Math.max(0, blackoutAlpha - 0.035);
+
+          if (turnTimer % 28 === 0) {
+            const gapY = 28 + Math.random() * (canvas.height - 90);
+            spawnBone(-12, 0, 10, gapY, 4.0, 0, "WHITE");
+            spawnBone(-12, gapY + 54, 10, canvas.height - (gapY + 54), 4.0, 0, "WHITE");
+          }
+          if (turnTimer % 68 === 0) {
+            const cx = canvas.width / 2, cy = canvas.height / 2;
+            const ang = Math.atan2(soul.y - cy, soul.x - cx);
+            spawnBlaster(cx - Math.cos(ang) * 110, cy - Math.sin(ang) * 80, ang, 40, 0.012);
+          }
+        }
+
+        // 骨の描画・移動・当たり判定
+        for (let i = bones.length - 1; i >= 0; i--) {
+          const b = bones[i];
+          b.x += b.vx; b.y += b.vy;
+          if (b.x < -50 || b.x > canvas.width + 50) { bones.splice(i, 1); continue; }
+
+          const col = b.color === "CYAN" ? "#00e5ff" : (b.color === "ORANGE" ? "#ff9100" : "#ffffff");
+          ctx.fillStyle = col;
+          ctx.fillRect(b.x, b.y, b.w, b.h);
+          ctx.beginPath();
+          ctx.arc(b.x + b.w / 2, b.y, b.w * 0.65, 0, Math.PI * 2);
+          ctx.arc(b.x + b.w / 2, b.y + b.h, b.w * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+
+          const cx = Math.max(b.x, Math.min(soul.x, b.x + b.w));
+          const cy = Math.max(b.y, Math.min(soul.y, b.y + b.h));
+          if (Math.hypot(soul.x - cx, soul.y - cy) < soul.r - 1) {
+            if ((b.color === "CYAN" && !soul.moving) || (b.color === "ORANGE" && soul.moving)) {
+              // 条件を満たせばノーダメージ
             } else {
-              // 縦レーザー
-              spawnBlaster(soul.x, 20, Math.PI / 2, 44);
+              damagePlayer(9);
             }
           }
+        }
+
+        // ガスターブラスター描画＆レーザー判定
+        for (let i = blasters.length - 1; i >= 0; i--) {
+          const bl = blasters[i];
+          if (bl.timer > 0) {
+            bl.timer--;
+            bl.angle += bl.rotSpeed;
+            const openRatio = 1 - bl.timer / bl.maxDelay;
+            drawGasterBlaster(ctx, bl.x, bl.y, bl.angle, openRatio * 0.6);
+
+            // 予告照準線
+            ctx.save();
+            ctx.translate(bl.x, bl.y);
+            ctx.rotate(bl.angle);
+            ctx.strokeStyle = "rgba(0, 229, 255, 0.35)";
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(500, 0); ctx.stroke();
+            ctx.restore();
+
+            if (bl.timer === 0) {
+              bl.firing = 24;
+              shakeFrames = 10;
+              playSound(95, "sawtooth", 0.35, 0.16, 42);
+            }
+          } else if (bl.firing > 0) {
+            bl.firing--;
+            bl.angle += bl.rotSpeed;
+            const beamW = bl.width * (bl.firing / 24);
+            drawGasterBlaster(ctx, bl.x, bl.y, bl.angle, 1.0);
+
+            ctx.save();
+            ctx.translate(bl.x, bl.y);
+            ctx.rotate(bl.angle);
+            ctx.shadowBlur = 16;
+            ctx.shadowColor = "#00e5ff";
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(18, -beamW / 2, 500, beamW);
+            ctx.restore();
+
+            // 回転対応・点と線分の距離で精密レーザー判定
+            const dx = Math.cos(bl.angle), dy = Math.sin(bl.angle);
+            const relX = soul.x - bl.x, relY = soul.y - bl.y;
+            const proj = relX * dx + relY * dy;
+            if (proj > 10 && proj < 500) {
+              const perpDist = Math.abs(relX * dy - relY * dx);
+              if (perpDist < beamW / 2 + soul.r - 2) damagePlayer(11);
+            }
+
+            if (bl.firing <= 0) blasters.splice(i, 1);
+          }
+        }
+
+        // ソウル描画
+        if (soul.invuln % 4 < 2) {
+          drawHeart(soul.x, soul.y, soul.mode === "BLUE" ? "#0088ff" : "#ff0022");
+        }
+
+        // ブラックアウト暗転演出
+        if (blackoutAlpha > 0) {
+          ctx.fillStyle = `rgba(0, 0, 0, ${blackoutAlpha})`;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
 
         if (turnTimer <= 0) {
-          startPlayerTurn();
+          enterPlayerCommandPhase();
         }
-      }
-
-      // --- 骨の更新・描画・判定 ---
-      for (let i = bones.length - 1; i >= 0; i--) {
-        const b = bones[i];
-        b.x += b.vx;
-        b.y += b.vy;
-
-        if (b.x < -50 || b.x > canvas.width + 50 || b.y < -50 || b.y > canvas.height + 50) {
-          bones.splice(i, 1);
-          continue;
-        }
-
-        const colorHex = b.color === "CYAN" ? "#00e5ff" : (b.color === "ORANGE" ? "#ff9100" : "#ffffff");
-        ctx.fillStyle = colorHex;
-        ctx.fillRect(b.x, b.y, b.w, b.h);
-        // 骨の先端の丸み装飾
-        ctx.beginPath();
-        ctx.arc(b.x + b.w / 2, b.y, b.w * 0.7, 0, Math.PI * 2);
-        ctx.arc(b.x + b.w / 2, b.y + b.h, b.w * 0.7, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 矩形と円の衝突判定
-        const closestX = Math.max(b.x, Math.min(soul.x, b.x + b.w));
-        const closestY = Math.max(b.y, Math.min(soul.y, b.y + b.h));
-        if (Math.hypot(soul.x - closestX, soul.y - closestY) < soul.r - 1) {
-          if (b.color === "CYAN" && !soul.moving) {
-            // 止まっていればセーフ
-          } else if (b.color === "ORANGE" && soul.moving) {
-            // 動いていればセーフ
-          } else {
-            damagePlayer(9);
-          }
-        }
-      }
-
-      // --- ガスターブラスター（レーザー）処理 ---
-      for (let i = blasters.length - 1; i >= 0; i--) {
-        const bl = blasters[i];
-        if (bl.timer > 0) {
-          bl.timer--;
-          // 予告レーザー線
-          ctx.save();
-          ctx.translate(bl.x, bl.y);
-          ctx.rotate(bl.angle);
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-          ctx.setLineDash([6, 6]);
-          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(500, 0); ctx.stroke();
-          ctx.restore();
-
-          if (bl.timer === 0) {
-            bl.firing = 22;
-            beep(110, "sawtooth", 0.3, 0.14, 55);
-          }
-        } else if (bl.firing > 0) {
-          bl.firing--;
-          const beamW = bl.width * (bl.firing / 22);
-          ctx.save();
-          ctx.translate(bl.x, bl.y);
-          ctx.rotate(bl.angle);
-          ctx.shadowBlur = 15;
-          ctx.shadowColor = "#ffffff";
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, -beamW / 2, 500, beamW);
-          ctx.restore();
-
-          // レーザー当たり判定
-          if (bl.angle === 0 && Math.abs(soul.y - bl.y) < beamW / 2 + soul.r - 2) {
-            damagePlayer(11);
-          } else if (Math.abs(bl.angle - Math.PI / 2) < 0.1 && Math.abs(soul.x - bl.x) < beamW / 2 + soul.r - 2) {
-            damagePlayer(11);
-          }
-
-          if (bl.firing <= 0) blasters.splice(i, 1);
-        }
-      }
-
-      // --- ソウル（ハート）描画 ---
-      if (soul.invuln % 4 < 2) {
-        const heartColor = soul.mode === "BLUE" ? "#0088ff" : "#ff0022";
-        drawHeart(soul.x, soul.y, heartColor);
       }
 
       updateHud();
+      ctx.restore();
     }
 
-    update();
+    loop();
   </script>
 </body>
 </html>
